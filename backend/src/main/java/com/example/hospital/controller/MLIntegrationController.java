@@ -8,11 +8,11 @@ import org.springframework.web.client.HttpClientErrorException;
 
 import java.util.Map;
 import java.util.HashMap;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/ml")
 @CrossOrigin(origins = "*")
+@SuppressWarnings("unchecked")
 public class MLIntegrationController {
 
     @Autowired

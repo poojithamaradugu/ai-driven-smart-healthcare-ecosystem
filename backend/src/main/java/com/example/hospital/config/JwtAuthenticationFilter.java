@@ -17,6 +17,7 @@ import java.io.IOException;
 import java.util.List;
 
 @Component
+@SuppressWarnings("null")
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     @Autowired

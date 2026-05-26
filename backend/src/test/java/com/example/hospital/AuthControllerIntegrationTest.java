@@ -2,7 +2,6 @@ package com.example.hospital;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.example.hospital.controller.AuthController.RegisterRequest;
-import com.example.hospital.controller.AuthController.LoginRequest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -18,6 +17,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@SuppressWarnings("null")
 class AuthControllerIntegrationTest {
 
     @Autowired

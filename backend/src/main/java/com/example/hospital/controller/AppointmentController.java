@@ -20,6 +20,7 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/appointments")
 @CrossOrigin(origins = "*")
+@SuppressWarnings("null")
 public class AppointmentController {
 
     @Autowired

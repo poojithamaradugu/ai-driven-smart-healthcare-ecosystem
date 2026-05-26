@@ -14,6 +14,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @Service
+@SuppressWarnings({"unchecked", "null"})
 public class PredictionService {
 
     @Autowired
@@ -46,9 +47,7 @@ public class PredictionService {
     public Prediction savePrediction(Map<String, Object> predictionData) {
         try {
             String userId = (String) predictionData.get("userId");
-            @SuppressWarnings("unchecked")
             List<String> symptoms = (List<String>) predictionData.get("symptoms");
-            @SuppressWarnings("unchecked")
             List<Map<String, Object>> predictions = (List<Map<String, Object>>) predictionData.get("predictions");
             String status = (String) predictionData.getOrDefault("status", "completed");
             Map<String, Object> metadata = (Map<String, Object>) predictionData.getOrDefault("metadata", Map.of());

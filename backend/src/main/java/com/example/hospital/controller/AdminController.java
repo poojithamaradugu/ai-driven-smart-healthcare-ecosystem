@@ -2,18 +2,15 @@ package com.example.hospital.controller;
 
 import com.example.hospital.model.Doctor;
 import com.example.hospital.model.Hospital;
-import com.example.hospital.model.User;
 import com.example.hospital.repository.DoctorRepository;
 import com.example.hospital.repository.HospitalRepository;
 import com.example.hospital.repository.UserRepository;
-import com.example.hospital.service.JwtService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -21,6 +18,7 @@ import java.util.Optional;
 @RequestMapping("/api/admin")
 @CrossOrigin(origins = "*")
 @PreAuthorize("hasRole('ADMIN')")
+@SuppressWarnings("null")
 public class AdminController {
 
     @Autowired
@@ -31,9 +29,6 @@ public class AdminController {
 
     @Autowired
     private UserRepository userRepository;
-
-    @Autowired
-    private JwtService jwtService;
 
     // ==================== DOCTOR ENDPOINTS ====================
 

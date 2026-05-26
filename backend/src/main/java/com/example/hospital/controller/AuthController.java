@@ -8,6 +8,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+import com.example.hospital.model.Doctor;
+import com.example.hospital.repository.DoctorRepository;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -19,6 +21,7 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/auth")
 @CrossOrigin(origins = "*")
+@SuppressWarnings("null")
 public class AuthController {
     
     @Autowired
@@ -26,6 +29,9 @@ public class AuthController {
     
     @Autowired
     private JwtService jwtService;
+    
+    @Autowired
+    private DoctorRepository doctorRepository;
     
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
     
@@ -45,6 +51,11 @@ public class AuthController {
         user.setRole(normalizeRole(request.getRole()));
         
         User savedUser = userRepository.save(user);
+        
+        // Automatically create a public Doctor profile record if they registered with DOCTOR role
+        if ("DOCTOR".equals(savedUser.getRole())) {
+            createDoctorProfileIfMissing(savedUser);
+        }
         
         // Generate token
         String token = jwtService.generateToken(
@@ -86,6 +97,11 @@ public class AuthController {
             throw new IllegalArgumentException("Account is deactivated");
         }
         
+        // Safe check: Automatically ensure they have a public Doctor profile if logging in with DOCTOR role
+        if ("DOCTOR".equals(user.getRole())) {
+            createDoctorProfileIfMissing(user);
+        }
+        
         // Generate token
         String token = jwtService.generateToken(
             user.getId(),
@@ -103,6 +119,29 @@ public class AuthController {
         response.put("message", "Login successful");
         
         return ResponseEntity.ok(response);
+    }
+    
+    private void createDoctorProfileIfMissing(User user) {
+        if (doctorRepository.findByEmail(user.getEmail()).isEmpty()) {
+            Doctor doctor = new Doctor();
+            doctor.setName("Dr. " + user.getFirstName() + " " + user.getLastName());
+            doctor.setEmail(user.getEmail());
+            doctor.setSpecialization("General Physician");
+            doctor.setDepartment("General Medicine");
+            doctor.setHospital("City General Hospital");
+            doctor.setHospitalId("hospital-1"); // Default hospital reference
+            doctor.setPhone("+1-555-0000");
+            doctor.setExperience(5);
+            doctor.setRating(4.5);
+            doctor.setEducation("MD");
+            doctor.setQualifications(java.util.List.of("MD"));
+            doctor.setNextAvailable("Tomorrow 9:00 AM");
+            doctor.setConsultationFee("$50");
+            doctor.setLanguages(java.util.List.of("English"));
+            doctor.setAcceptingNewPatients(true);
+            
+            doctorRepository.save(doctor);
+        }
     }
     
     @GetMapping("/me")

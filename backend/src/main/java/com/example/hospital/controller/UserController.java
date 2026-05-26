@@ -14,6 +14,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/users")
 @CrossOrigin(origins = "*")
+@SuppressWarnings("null")
 public class UserController {
 
     @Autowired
